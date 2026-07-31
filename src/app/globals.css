@@ -2,25 +2,32 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1a1a1a;
+  --word-red: #e81010;
+  --muted: #6b7280;
+  --line: #ececec;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-word: var(--word-red);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Andika", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The flashcard word: as large and plain as the screen allows. */
+.flash-word {
+  color: var(--word-red);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  font-size: clamp(4rem, 22vw, 18rem);
 }

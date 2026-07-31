@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@omega/nextjs-adapter": "^0.0.0-hc5c5056e",
     "next": "16.2.12",
     "react": "19.2.4",
     "react-dom": "19.2.4"
