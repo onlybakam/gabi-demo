@@ -41,6 +41,16 @@ export default function EnvBanner({
           <span aria-hidden="true">👤</span> {firstName}
         </span>
       )}
+
+      {/* A variable we set ourselves, shown as NAME=value so it's unmistakably
+          app configuration rather than a hardcoded string. Absent in production
+          because we never set it there. */}
+      {env.customVar && (
+        <span className="font-mono text-[11px] font-normal normal-case tracking-normal opacity-80">
+          <span className="opacity-70">·</span> {env.customVar.name}=
+          {env.customVar.value}
+        </span>
+      )}
     </div>
   );
 }
