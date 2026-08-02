@@ -39,14 +39,18 @@ export default function Home({
 
   return (
     <div className={`${env.wash} min-h-screen`}>
-      <EnvBanner env={env} />
+      <EnvBanner env={env} firstName={firstName} />
       <main className="mx-auto w-full max-w-xl px-6 py-14">
         <header className="mb-12 text-center">
+          {/* The greeting is its own line in normal dark text. It used to be
+              folded into the grey subtitle, where it disappeared on a
+              projector. */}
+          {firstName && (
+            <p className="mb-2 text-lg font-semibold">Hola, {firstName}.</p>
+          )}
           <h1 className="text-4xl font-bold tracking-tight">Gabi Lee</h1>
           <p className="mt-2 text-muted">
-            {firstName
-              ? `Hola, ${firstName}. Primeras palabras, cinco segundos a la vez.`
-              : "Primeras palabras, cinco segundos a la vez."}
+            Primeras palabras, cinco segundos a la vez.
           </p>
         </header>
 
