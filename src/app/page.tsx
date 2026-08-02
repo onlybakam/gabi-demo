@@ -1,71 +1,31 @@
-"use client";
+// This page is a Server Component. It runs on Omega's compute, not in the
+// browser, which is what lets it read three things the client can't:
+//
+//   1. The viewer's identity, from Omega's HttpOnly access-control cookie.
+//   2. Which environment and deployment is serving the request — Omega injects
+//      OMEGA_ENVIRONMENT_NAME and OMEGA_CP_DEPLOYMENT_ID automatically.
+//   3. Environment variables we set ourselves with `aws omega var set`.
+//
+// Everything interactive lives in <Home>, a client component. This is the
+// ordinary Next.js server/client split — nothing Omega-specific about it.
 
-import { useEffect, useState } from "react";
-import { curriculum } from "@/lib/curriculum";
-import { loadProgress, type Progress } from "@/lib/progress";
-import Player from "@/components/Player";
+import { getViewer } from "@/lib/identity";
+import { getEnvBadge } from "@/lib/environment";
+import Home from "@/components/Home";
 
-export default function Home() {
-  const [progress, setProgress] = useState<Progress>({});
-  const [activeSet, setActiveSet] = useState<string | null>(null);
+export default async function Page() {
+  const viewer = await getViewer();
+  const env = getEnvBadge();
 
-  // Reload progress whenever we return from a round.
-  useEffect(() => {
-    if (!activeSet) setProgress(loadProgress());
-  }, [activeSet]);
-
-  // Suggest the set shown the fewest times, so one tap starts the right round.
-  const nextSet = [...curriculum].sort(
-    (a, b) => (progress[a.id] ?? 0) - (progress[b.id] ?? 0),
-  )[0];
-
-  if (activeSet) {
-    return <Player setId={activeSet} onExit={() => setActiveSet(null)} />;
-  }
-
-  return (
-    <main className="mx-auto w-full max-w-xl px-6 py-14">
-      <header className="mb-12 text-center">
-        <h1 className="text-4xl font-bold tracking-tight">Gabi Lee</h1>
-        <p className="mt-2 text-muted">Primeras palabras, cinco segundos a la vez.</p>
-      </header>
-
-      <section className="mb-14 rounded-3xl border border-line p-8 text-center">
-        <p className="text-sm uppercase tracking-widest text-muted">Toca para empezar</p>
-        <p className="mt-3 text-2xl font-semibold">{nextSet.title}</p>
-        <button
-          onClick={() => setActiveSet(nextSet.id)}
-          className="mt-6 rounded-full bg-word px-10 py-4 text-lg font-semibold text-white transition hover:opacity-90"
-        >
-          Empezar ronda
-        </button>
-      </section>
-
-      <section>
-        <h2 className="mb-4 text-sm uppercase tracking-widest text-muted">Los conjuntos</h2>
-        <ul className="divide-y divide-line">
-          {curriculum.map((set) => (
-            <li key={set.id} className="flex items-center justify-between py-4">
-              <div>
-                <p className="text-lg font-medium">{set.title}</p>
-                <p className="text-sm text-muted">
-                  {set.words.map((w) => w.show).join(" · ")}
-                </p>
-              </div>
-              <button
-                onClick={() => setActiveSet(set.id)}
-                className="shrink-0 rounded-full border border-line px-5 py-2 text-sm font-medium transition hover:border-word hover:text-word"
-              >
-                {progress[set.id] ? `Ronda ${progress[set.id] + 1}` : "Empezar"}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <footer className="mt-16 text-center text-xs text-muted">
-        El progreso se guarda en este dispositivo.
-      </footer>
-    </main>
+  // A server-side log line, so `aws omega logs get` has something to show.
+  // stdout from server rendering lands in CloudWatch automatically — we didn't
+  // configure a log group, an agent, or a retention policy. Tagged [gabi] so
+  // it's easy to filter out of the framework's own chatter.
+  console.log(
+    `[gabi] home rendered — viewer=${viewer?.firstName ?? "anonymous"} env=${
+      env.kind
+    } deployment=${env.deploymentId ?? "local"}`,
   );
+
+  return <Home firstName={viewer?.firstName ?? null} env={env} />;
 }
