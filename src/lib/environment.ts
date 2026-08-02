@@ -63,5 +63,21 @@ export function getEnvBadge(): EnvBadge {
 
   const id = process.env.OMEGA_CP_DEPLOYMENT_ID ?? null;
 
-  return { kind, deploymentId: id, ...STYLES[kind] };
+  // Two kinds of configuration meet here, and the difference is the point.
+  //
+  // The values above are injected by the platform: Omega tells the app where it
+  // is running. GABI_ENV_LABEL below is *ours* — set per environment with
+  // `aws omega var set GABI_ENV_LABEL "..." --env preview`, unset in
+  // production. When we set it, it wins over the platform's default label.
+  //
+  // Same build, same code, different config per environment, and no
+  // `if (isProduction)` anywhere in the app.
+  const override = process.env.GABI_ENV_LABEL?.trim();
+
+  return {
+    kind,
+    deploymentId: id,
+    ...STYLES[kind],
+    ...(override ? { label: override } : {}),
+  };
 }
