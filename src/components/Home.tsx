@@ -46,27 +46,27 @@ export default function Home({
               folded into the grey subtitle, where it disappeared on a
               projector. */}
           {firstName && (
-            <p className="mb-2 text-lg font-semibold">Hola, {firstName}.</p>
+            <p className="mb-2 text-lg font-semibold">Hi, {firstName}.</p>
           )}
           <h1 className="text-4xl font-bold tracking-tight">Gabi Lee</h1>
           <p className="mt-2 text-muted">
-            Primeras palabras, cinco segundos a la vez.
+            First words, five seconds at a time.
           </p>
         </header>
 
         <section className="mb-14 rounded-3xl border border-line bg-white p-8 text-center">
-          <p className="text-sm uppercase tracking-widest text-muted">Toca para empezar</p>
+          <p className="text-sm uppercase tracking-widest text-muted">Tap to start</p>
           <p className="mt-3 text-2xl font-semibold">{nextSet.title}</p>
           <button
             onClick={() => setActiveSet(nextSet.id)}
             className="mt-6 rounded-full bg-word px-10 py-4 text-lg font-semibold text-white transition hover:opacity-90"
           >
-            Empezar ronda
+            Start round
           </button>
         </section>
 
         <section>
-          <h2 className="mb-4 text-sm uppercase tracking-widest text-muted">Los conjuntos</h2>
+          <h2 className="mb-4 text-sm uppercase tracking-widest text-muted">The word sets</h2>
           <ul className="divide-y divide-line">
             {curriculum.map((set) => (
               <li key={set.id} className="flex items-center justify-between py-4">
@@ -80,7 +80,7 @@ export default function Home({
                   onClick={() => setActiveSet(set.id)}
                   className="shrink-0 rounded-full border border-line px-5 py-2 text-sm font-medium transition hover:border-word hover:text-word"
                 >
-                  {progress[set.id] ? `Ronda ${progress[set.id] + 1}` : "Empezar"}
+                  {progress[set.id] ? `Round ${progress[set.id] + 1}` : "Start"}
                 </button>
               </li>
             ))}
@@ -88,7 +88,7 @@ export default function Home({
         </section>
 
         <footer className="mt-16 text-center text-xs text-muted">
-          El progreso se guarda en este dispositivo.
+          Progress is saved on this device.
         </footer>
       </main>
     </div>

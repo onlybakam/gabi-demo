@@ -37,13 +37,13 @@ export default function Player({
     <div className="fixed inset-0 bg-white flex items-center justify-center">
       <button
         onClick={onExit}
-        aria-label="Salir"
+        aria-label="Exit"
         className="absolute top-6 right-8 text-3xl text-muted hover:text-foreground"
       >
         ✕
       </button>
       {done ? (
-        <span className="text-4xl text-muted">¡Muy bien! 🎉</span>
+        <span className="text-4xl text-muted">Great job! 🎉</span>
       ) : (
         <span className="flash-word select-none">{sequence[index].show}</span>
       )}

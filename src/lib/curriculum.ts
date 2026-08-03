@@ -1,7 +1,9 @@
 // The curriculum is a short, ordered list of word sets. Each set is five words,
 // following the whole-word approach: one word at a time, big, spoken aloud.
-// Display text drops acute accents to simplify the recognition target; the
-// spoken form keeps them. "ñ" stays because it is its own letter.
+// `show` is what appears on screen; `say` is what the voice speaks. They are
+// usually identical in English, but stay separate fields so a word whose
+// spelling misleads the speech engine can be respelled without changing the
+// flashcard.
 
 export type WordSet = {
   id: string;
@@ -11,58 +13,58 @@ export type WordSet = {
 
 export const curriculum: WordSet[] = [
   {
-    id: "familia",
-    title: "La familia",
+    id: "family",
+    title: "The family",
     words: [
-      { show: "mama", say: "mamá" },
-      { show: "papa", say: "papá" },
-      { show: "bebe", say: "bebé" },
-      { show: "abuela", say: "abuela" },
-      { show: "hermano", say: "hermano" },
+      { show: "mama", say: "mama" },
+      { show: "dada", say: "dada" },
+      { show: "baby", say: "baby" },
+      { show: "grandma", say: "grandma" },
+      { show: "brother", say: "brother" },
     ],
   },
   {
-    id: "cuerpo",
-    title: "El cuerpo",
+    id: "body",
+    title: "The body",
     words: [
-      { show: "mano", say: "mano" },
-      { show: "pie", say: "pie" },
-      { show: "ojo", say: "ojo" },
-      { show: "nariz", say: "nariz" },
-      { show: "boca", say: "boca" },
+      { show: "hand", say: "hand" },
+      { show: "foot", say: "foot" },
+      { show: "eye", say: "eye" },
+      { show: "nose", say: "nose" },
+      { show: "mouth", say: "mouth" },
     ],
   },
   {
-    id: "animales",
-    title: "Los animales",
+    id: "animals",
+    title: "The animals",
     words: [
-      { show: "perro", say: "perro" },
-      { show: "gato", say: "gato" },
-      { show: "pajaro", say: "pájaro" },
-      { show: "pez", say: "pez" },
-      { show: "vaca", say: "vaca" },
+      { show: "dog", say: "dog" },
+      { show: "cat", say: "cat" },
+      { show: "bird", say: "bird" },
+      { show: "fish", say: "fish" },
+      { show: "cow", say: "cow" },
     ],
   },
   {
-    id: "colores",
-    title: "Los colores",
+    id: "colors",
+    title: "The colors",
     words: [
-      { show: "rojo", say: "rojo" },
-      { show: "azul", say: "azul" },
-      { show: "verde", say: "verde" },
-      { show: "amarillo", say: "amarillo" },
-      { show: "negro", say: "negro" },
+      { show: "red", say: "red" },
+      { show: "blue", say: "blue" },
+      { show: "green", say: "green" },
+      { show: "yellow", say: "yellow" },
+      { show: "black", say: "black" },
     ],
   },
   {
-    id: "comida",
-    title: "La comida",
+    id: "food",
+    title: "The food",
     words: [
-      { show: "leche", say: "leche" },
-      { show: "pan", say: "pan" },
-      { show: "agua", say: "agua" },
-      { show: "manzana", say: "manzana" },
-      { show: "queso", say: "queso" },
+      { show: "milk", say: "milk" },
+      { show: "bread", say: "bread" },
+      { show: "water", say: "water" },
+      { show: "apple", say: "apple" },
+      { show: "cheese", say: "cheese" },
     ],
   },
 ];
