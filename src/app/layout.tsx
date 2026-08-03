@@ -9,8 +9,8 @@ const andika = Andika({
 });
 
 export const metadata: Metadata = {
-  title: "Gabi Lee — primeras palabras",
-  description: "Un vistazo de cinco segundos a las primeras palabras.",
+  title: "Gabi Lee — first words",
+  description: "A five-second look at first words.",
 };
 
 export default function RootLayout({
@@ -19,7 +19,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${andika.variable} h-full`}>
+    <html lang="en" className={`${andika.variable} h-full`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
