@@ -17,6 +17,9 @@ export type EnvBadge = {
   kind: EnvKind;
   label: string; // what the banner says
   deploymentId: string | null; // short form, for the banner
+  // A variable *we* set with `aws omega var set`, shown separately from the
+  // platform-injected values so the room can see which is which.
+  customVar: { name: string; value: string } | null;
   // Tailwind classes, kept here so the banner component stays dumb.
   bar: string;
   wash: string;
@@ -63,5 +66,26 @@ export function getEnvBadge(): EnvBadge {
 
   const id = process.env.OMEGA_CP_DEPLOYMENT_ID ?? null;
 
-  return { kind, deploymentId: id, ...STYLES[kind] };
+  // Two kinds of configuration meet here, and the difference is the point.
+  //
+  // The values above are injected by the platform: Omega tells the app where it
+  // is running. GABI_ENV_LABEL is *ours* — set per environment with
+  // `aws omega var set GABI_ENV_LABEL "..." --env preview`, and deliberately
+  // left unset in production.
+  //
+  // We surface it as its own labeled item rather than silently swapping the
+  // environment name, because a value that quietly replaces another teaches the
+  // room nothing. Shown as `GABI_ENV_LABEL=...`, it's obvious that the app is
+  // reading configuration it was handed at deploy time.
+  //
+  // Same build, same code, different config per environment, and no
+  // `if (isProduction)` anywhere in the app.
+  const custom = process.env.GABI_ENV_LABEL?.trim();
+
+  return {
+    kind,
+    deploymentId: id,
+    customVar: custom ? { name: "GABI_ENV_LABEL", value: custom } : null,
+    ...STYLES[kind],
+  };
 }
