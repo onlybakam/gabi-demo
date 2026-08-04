@@ -39,13 +39,13 @@ const STYLES: Record<EnvKind, { label: string; bar: string; wash: string }> = {
   // Navy reads as "settled, live". Deliberately not green — green next to the
   // app's red (#e81010) looks like a holiday card.
   production: {
-    label: "Producción",
+    label: "Production",
     bar: "bg-[#12314f] text-white",
     wash: "bg-[#eef3f9]",
   },
   // Amber reads as "work in progress" and survives a bad projector.
   preview: {
-    label: "Vista previa",
+    label: "Preview",
     bar: "bg-[#a35907] text-white",
     wash: "bg-[#fdf6ea]",
   },
