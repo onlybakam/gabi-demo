@@ -27,5 +27,24 @@ export default async function Page() {
     } deployment=${env.deploymentId ?? "local"}`,
   );
 
+  // ---------------------------------------------------------------------------
+  // DEMO BREAKAGE — remove this block to restore the page.
+  //
+  // The build succeeds: reading cookies() in getViewer() above already opted
+  // this route into dynamic rendering, so nothing here runs at build time. It
+  // runs once per request on Omega's compute, which is the point — a green
+  // deployment that serves a 500.
+  //
+  // Logged before throwing so `aws omega logs get` shows the cause, not just
+  // Next.js's digest. stdout and stderr both land in CloudWatch.
+  // ---------------------------------------------------------------------------
+  console.error(
+    `[gabi] render failed — viewer=${viewer?.firstName ?? "anonymous"} env=${
+      env.kind
+    } deployment=${env.deploymentId ?? "local"}`,
+  );
+
+  throw new Error("[gabi] deliberately broken SSR render (demo)");
+
   return <Home firstName={viewer?.firstName ?? null} env={env} />;
 }
