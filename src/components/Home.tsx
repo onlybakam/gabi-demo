@@ -33,6 +33,10 @@ export default function Home({
     (a, b) => (progress[a.id] ?? 0) - (progress[b.id] ?? 0),
   )[0];
 
+  // Rounds finished across every set, so the footer has something to show for
+  // the practice rather than only explaining where progress is kept.
+  const totalRounds = Object.values(progress).reduce((sum, n) => sum + n, 0);
+
   if (activeSet) {
     return <Player setId={activeSet} onExit={() => setActiveSet(null)} />;
   }
@@ -88,6 +92,11 @@ export default function Home({
         </section>
 
         <footer className="mt-16 text-center text-xs text-muted">
+          {totalRounds > 0 && (
+            <p className="mb-1 font-semibold text-word">
+              {totalRounds} {totalRounds === 1 ? "round" : "rounds"} so far.
+            </p>
+          )}
           Progress is saved on this device.
         </footer>
       </main>
